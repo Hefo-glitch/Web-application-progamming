@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Response form form</title>
+</head>
+<body>
+    <form action="/submit.txt" method="post">
+    <label for="name">Full Name</label>
+    <input class="small" type="text" id="name" name="Name"><br>
+
+    <label for="Email">Email</label>
+    <input class="small" type="email" name="Email"><br>
+
+    <label for="Phone number">Phone</label>
+    <input class="small" type="tel" name="Phone number"><br>
+
+    <label for="Respone">Response</label><br>
+    <input type="text" name="Response" style="width: 1000px; height: 50px;"><br>
+
+    <input type="submit" name="Submit">
+    </form>
+</body>
+</html>
+<script>
+    let d=document.querySelectorAll("label")
+    d.forEach(element =>{
+        element.style.fontSize="20px"
+    })
+    let t=document.querySelectorAll(".small")
+    t.forEach(element =>{
+        element.style.width="200px"
+        element.style.height="20px"
+    })
+</script>

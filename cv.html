@@ -5,6 +5,87 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Aman Maharjan</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <style>
+        /* Keep the floated header image from overlapping the content below */
+        header {
+            overflow: auto;
+        }
+
+        /* Sections after personal info: stacked by default (mobile) */
+        .sections {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+
+        .sections > section {
+            min-width: 0;          /* lets wide content (e.g. the table) shrink instead of overflowing */
+            overflow-wrap: break-word;
+        }
+
+        table {
+            max-width: 100%;
+        }
+
+        /* Response form */
+        #responseForm .field {
+            margin-bottom: 16px;
+        }
+
+        #responseForm label {
+            display: block;
+            font-size: 20px;
+            margin-bottom: 6px;
+        }
+
+        #responseForm input,
+        #responseForm textarea {
+            width: 100%;
+            box-sizing: border-box;
+            font-size: 18px;
+            padding: 8px 10px;
+            font-family: inherit;
+        }
+
+        #responseForm textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+
+        #responseForm button {
+            font-size: 20px;
+            padding: 8px 24px;
+            cursor: pointer;
+        }
+
+        #responseForm button:disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+
+        #formStatus {
+            margin-top: 16px;
+            font-size: 18px;
+        }
+
+        #formStatus.ok { color: #1a7f37; }
+        #formStatus.err { color: #c62828; }
+
+        /* Tablet: two columns side by side */
+        @media (min-width: 768px) {
+            .sections {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* Desktop / Windows view: three columns side by side */
+        @media (min-width: 1100px) {
+            .sections {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
 </head>
 <body>
     <header>
@@ -13,117 +94,222 @@
     </header>
     <main>
         <section id="personal info">
-            
             <p><i class="fa-solid fa-envelope" aria-hidden="true"></i> aman.maharjan90@gmail.com</p>
             <p><i class="fa-solid fa-phone" aria-hidden="true"></i> 9742500834</p>
             <p><i class="fa-solid fa-location-dot" aria-hidden="true"></i> Kupondol,Lalitpur</p>
-            
         </section>
 
-        <section id="Carrer">
-            <h2>Objective</h2>
-            <p>Computer Engineering student in the 5th semester with a strong foundation in programming, mathematics, and databases, seeking an internship or entry-level opportunity in data science. Eager to apply skills in Python, statistics, and machine learning to real-world problems while continuing to learn and grow within a professional environment.</p>
-        </section>
+        <div class="sections">
+            <section id="Carrer">
+                <h2>Objective</h2>
+                <p>Computer Engineering student in the 5th semester with a strong foundation in programming, mathematics, and databases, seeking an internship or entry-level opportunity in data science. Eager to apply skills in Python, statistics, and machine learning to real-world problems while continuing to learn and grow within a professional environment.</p>
+            </section>
 
-        <section id="Education">
-            <h2>Education</h2>
-            <table border="4" style="font-size: 20px; ;" >
-                <tr>
-                    <th>School/College Name</th>
-                    <th>Level</th>
-                    <th>Year of Completion</th>
-                </tr>
-                <tr>
-                    <td style="padding: 0px 10px 0px 10px">Sagarmatha Engineering College</td>
-                    <td>Bachelor(BCT)</td>
-                    <td>Ongoing</td>
-                </tr>
-                <tr>
-                    <td>Omega International College</td>
-                    <td>+2 Level</td>
-                    <td>2022</td>
-                </tr>
-                <tr>
-                    <td>Swarnim School</td>
-                    <td>Grade 1 to 10</td>
-                    <td>2020</td>
-                </tr>
-            </table>
-        </section>
+            <section id="Education">
+                <h2>Education</h2>
+                <table border="4" style="font-size: 20px; ;" >
+                    <tr>
+                        <th>School/College Name</th>
+                        <th>Level</th>
+                        <th>Year of Completion</th>
+                    </tr>
+                    <tr>
+                        <td style="padding: 0px 10px 0px 10px">Sagarmatha Engineering College</td>
+                        <td>Bachelor(BCT)</td>
+                        <td>Ongoing</td>
+                    </tr>
+                    <tr>
+                        <td>Omega International College</td>
+                        <td>+2 Level</td>
+                        <td>2022</td>
+                    </tr>
+                    <tr>
+                        <td>Swarnim School</td>
+                        <td>Grade 1 to 10</td>
+                        <td>2020</td>
+                    </tr>
+                </table>
+            </section>
 
-        <section id="Skills">
-            <h2>Skills</h2>
-            <ol style="font-size: 20px;">
-                <li>Python (Pandas, NumPy, Matplotlib, scikit-learn)</li>
-                <li>C++ (OOP, data structures and algorithms)</li>
-                <li>Database design: ER modeling, normalization</li>
-            </ol>
-        </section>
+            <section id="Skills">
+                <h2>Skills</h2>
+                <ol style="font-size: 20px;">
+                    <li>Python (Pandas, NumPy, Matplotlib, scikit-learn)</li>
+                    <li>C++ (OOP, data structures and algorithms)</li>
+                    <li>Database design: ER modeling, normalization</li>
+                </ol>
+            </section>
 
-        <section id="Project and Experience">
-            <h2>Project and Experience</h2>
-            <dl>
-                <dt style="font-size:25px; font-weight:700;">Handwritten Digit recognition</dt>
-                <dd><p>Developed a handwritten digit recognition system in Python as part of the Fundamentals of Data Science course, using the public MNIST dataset of labeled digit images. The project involved preprocessing the image data, training a machine learning model with scikit-learn, and evaluating its performance using accuracy and a confusion matrix, achieving 97.54% accuracy in correctly identifying digits from 0 to 9. Libraries used included NumPy, Pandas, and Matplotlib for data handling and visualization.</p></dd>
-                <dt style="font-size:25px; font-weight:700;">2D Platformer made in Unity</dt>
-                <dd><p>Developed a 2D platformer game in Unity as part of the Computer Graphics course, featuring a dragon-born protagonist navigating levels filled with obstacles and hazards. Implemented core gameplay mechanics in C#, including double jump, wall jump, and a fire ball attack, along with collision detection, character movement, and animation handling.</p></dd>
-            </dl>
+            <section id="Hobbies">
+                <h2>Hobbies</h2>
+                <ul style="font-size: 20px;">
+                    <li>Gamming</li>
+                    <li>Listening to music</li>
+                    <li>Watching anime and animated series/movies</li>
+                </ul>
+            </section>
 
-        </section>
+            <section id="Project and Experience">
+                <h2>Project and Experience</h2>
+                <dl>
+                    <dt style="font-size:25px; font-weight:700;">Handwritten Digit recognition</dt>
+                    <dd><p>Developed a handwritten digit recognition system in Python as part of the Fundamentals of Data Science course, using the public MNIST dataset of labeled digit images. The project involved preprocessing the image data, training a machine learning model with scikit-learn, and evaluating its performance using accuracy and a confusion matrix, achieving 97.54% accuracy in correctly identifying digits from 0 to 9. Libraries used included NumPy, Pandas, and Matplotlib for data handling and visualization.</p></dd>
+                    <dt style="font-size:25px; font-weight:700;">2D Platformer made in Unity</dt>
+                    <dd><p>Developed a 2D platformer game in Unity as part of the Computer Graphics course, featuring a dragon-born protagonist navigating levels filled with obstacles and hazards. Implemented core gameplay mechanics in C#, including double jump, wall jump, and a fire ball attack, along with collision detection, character movement, and animation handling.</p></dd>
+                </dl>
+            </section>
 
-        <section id="Hobbies">
-            <h2>Hobbies</h2>
-            <ul style="font-size: 20px;">
-                <li>Gamming</li>
-                <li>Listening to music</li>
-                <li>Watching anime and animated series/movies</li>
-            </ul>
-        </section>
+            <section id="Languages">
+                <h2>Languages</h2>
+                <h3>Speaking</h3>
+                <ul style="font-size: 20px;">
+                    <li>Nepali</li>
+                    <li>English</li>
+                </ul>
+                <h3>Coding</h3>
+                <ul style="font-size: 20px;">
+                    <li>Python</li>
+                    <li>C++</li>
+                    <li>HTML</li>
+                </ul>
+            </section>
 
-        <section id="Languages">
-            <h2>Languages</h2>
-            <h3>Speaking</h3>
-            <ul style="font-size: 20px;">
-                <li>Nepali</li>
-                <li>English</li>
-            </ul>
-            <h3>Coding</h3>
-            <ul style="font-size: 20px;">
-                <li>Python</li>
-                <li>C++</li>
-                <li>HTML</li>
-            </ul>
-        </section>
-        <section id="response form">
-            <button style="padding: 0px 10px"><a href="file:///C:/Users/Dinesh/Desktop/School%20work/Third%20year%20first%20sem/Web%20Application%20and%20Programming/Code/submit.html"><p>Response Form</p></a></button>
-        </section>
+            <section id="response form">
+                <h2>Response Form</h2>
+                <form id="responseForm" novalidate>
+                    <div class="field">
+                        <label for="rf-name">Name</label>
+                        <input type="text" id="rf-name" name="name" autocomplete="name" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="rf-email">Email</label>
+                        <input type="email" id="rf-email" name="email" autocomplete="email" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="rf-number">Number</label>
+                        <input type="tel" id="rf-number" name="number" autocomplete="tel" inputmode="tel" required>
+                    </div>
+
+                    <div class="field">
+                        <label for="rf-response">Response</label>
+                        <textarea id="rf-response" name="response" required></textarea>
+                    </div>
+
+                    <button type="submit" id="submitBtn">Submit</button>
+                    <div id="formStatus" role="status" aria-live="polite"></div>
+                </form>
+            </section>
+        </div>
     </main>
+
+    <script>
+        let d=document.querySelectorAll("p")
+        d.forEach((element) => {
+            element.style.fontSize="20px"
+        });
+
+        let t=document.querySelectorAll("h2")
+        t.forEach(element =>{
+            element.style.fontSize="35px"
+        })
+
+        let p=document.querySelectorAll("td")
+        p.forEach(element=>{
+            element.style.padding= "0px 10px"
+        })
+
+        let z=document.querySelectorAll("th")
+        z.forEach(element=>{
+            element.style.padding= "0px 10px"
+        })
+
+        let t2=document.querySelectorAll("h3")
+        t2.forEach(element =>{
+            element.style.fontSize="28px"
+        })
+
+        // ---- Response form ----
+        const OWNER_EMAIL = "aman.maharjan90@gmail.com";
+
+        const form = document.getElementById("responseForm");
+        const statusBox = document.getElementById("formStatus");
+        const submitBtn = document.getElementById("submitBtn");
+
+        function setStatus(message, type) {
+            statusBox.textContent = message;
+            statusBox.className = type || "";
+        }
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+
+            const data = {
+                name: document.getElementById("rf-name").value.trim(),
+                email: document.getElementById("rf-email").value.trim(),
+                number: document.getElementById("rf-number").value.trim(),
+                response: document.getElementById("rf-response").value.trim()
+            };
+
+            // Validation
+            if (!data.name || !data.email || !data.number || !data.response) {
+                setStatus("Please fill in all the fields.", "err");
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+                setStatus("Please enter a valid email address.", "err");
+                return;
+            }
+            if (!/^[0-9+\-\s]{7,15}$/.test(data.number)) {
+                setStatus("Please enter a valid phone number (7-15 digits).", "err");
+                return;
+            }
+
+            submitBtn.disabled = true;
+            setStatus("Sending...", "");
+
+            try {
+                // Delivers the response to the owner's inbox via FormSubmit
+                const res = await fetch("https://formsubmit.co/ajax/" + OWNER_EMAIL, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Accept": "application/json"
+                    },
+                    body: JSON.stringify({
+                        name: data.name,
+                        email: data.email,
+                        number: data.number,
+                        message: data.response,
+                        _subject: "New portfolio response from " + data.name,
+                        _replyto: data.email
+                    })
+                });
+
+                const result = await res.json();
+                if (!res.ok || result.success === "false" || result.success === false) {
+                    throw new Error("Send failed");
+                }
+
+                form.reset();
+                setStatus("Thank you, " + data.name + "! Your response has been sent.", "ok");
+            } catch (err) {
+                // Fallback: open the visitor's email app with everything pre-filled
+                const body =
+                    "Name: " + data.name + "\n" +
+                    "Email: " + data.email + "\n" +
+                    "Number: " + data.number + "\n\n" +
+                    data.response;
+                window.location.href =
+                    "mailto:" + OWNER_EMAIL +
+                    "?subject=" + encodeURIComponent("Portfolio response from " + data.name) +
+                    "&body=" + encodeURIComponent(body);
+                setStatus("Couldn't send directly, so your email app was opened. Press send there to finish.", "err");
+            } finally {
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
 </body>
 </html>
-
-<script>
-    let d=document.querySelectorAll("p")
-    d.forEach((element) => {
-        element.style.fontSize="20px"
-    });
-
-    let t=document.querySelectorAll("h2")
-    t.forEach(element =>{
-        element.style.fontSize="35px"
-    })
-
-    let p=document.querySelectorAll("td")
-    p.forEach(element=>{
-        element.style.padding= "0px 10px"
-    })
-
-    let z=document.querySelectorAll("th")
-    z.forEach(element=>{
-        element.style.padding= "0px 10px"
-    })
-
-    let t2=document.querySelectorAll("h3")
-    t2.forEach(element =>{
-        element.style.fontSize="28px"
-    })
-</script>

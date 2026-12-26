@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEC081BCT003</title>
+</head>
+<body>
+    <p id="Change">Welcome to JavaScript Lab</p>
+    <input type="text" placeholder="New text" id="in">
+
+    <button onclick="changetxt()" id="text">Change Text</button>
+    <button onclick="changcolor()" id="color">Change Color</button>
+
+    <script>
+        function changetxt(){
+            let a=document.getElementById("Change")
+            let b=document.getElementById("in")
+            a.innerHTML=b.value
+
+        }
+        function changcolor(){
+            let a=document.getElementById("Change")
+            a.style.color="red"
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEC081BCT003</title>
+
+    <style>
+        #error {
+            display: none;
+            color: red;
+            font-size: 12px;
+        }
+
+        #output {
+            margin-top: 10px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <input id="a" type="number" placeholder="Enter first number">
+    <input id="b" type="number" placeholder="Enter second number">
+
+    <div id="output">Output</div>
+    <div id="error">Error</div>
+
+    <button onclick="add()">Add</button>
+    <button onclick="sub()">Subtract</button>
+    <button onclick="mul()">Multiply</button>
+    <button onclick="div()">Divide</button>
+
+    <script>
+        let a = document.getElementById("a");
+        let b = document.getElementById("b");
+        let e = document.getElementById("error");
+        let o = document.getElementById("output");
+
+        function add() {
+            e.style.display = "none";
+            o.innerHTML = "Sum is " + (Number(a.value) + Number(b.value));
+        }
+
+        function sub() {
+            e.style.display = "none";
+            o.innerHTML = "Difference is " + (Number(a.value) - Number(b.value));
+        }
+
+        function mul() {
+            e.style.display = "none";
+            o.innerHTML = "Product is " + (Number(a.value) * Number(b.value));
+        }
+
+        function div() {
+            if (Number(b.value) == 0) {
+                e.style.display = "block";
+                e.innerHTML = "Can't divide by 0";
+                o.innerHTML = "Output";
+            }
+            else {
+                e.style.display = "none";
+                o.innerHTML = "Division is " + (Number(a.value) / Number(b.value));
+            }
+        }
+    </script>
+
+</body>
+</html>

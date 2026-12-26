@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SEC081BCT003</title>
+  <style>
+    .error { color: red; }
+    table, th, td { border: 1px solid black; border-collapse: collapse; padding: 5px; }
+  </style>
+</head>
+<body>
+
+  <h2>Registration Form</h2>
+  <form id="form" novalidate>
+    <p><label for="name">Full Name:</label> <input id="name"></p>
+    <p><label for="email">Email:</label> <input id="email" type="email">
+       <span id="emailError" class="error"></span></p>
+    <p><label for="password">Password:</label> <input id="password" type="password"></p>
+    <p><label for="confirm">Confirm Password:</label> <input id="confirm" type="password"></p>
+    <p><label for="age">Age:</label> <input id="age" type="number"></p>
+    <p><input id="terms" type="checkbox"> <label for="terms">I agree to terms & conditions</label></p>
+    <button>Submit</button>
+    <p id="err" class="error"></p>
+  </form>
+  <button id="clear" hidden>Clear All Users</button>
+
+  <h2>Registered Users</h2>
+  <table>
+    <thead><tr><th>S.N.</th><th>Name</th><th>Email</th><th>Age</th></tr></thead>
+    <tbody id="list"></tbody>
+  </table>
+
+  <script>
+    const get = id => document.getElementById(id);
+    const getUsers = () => JSON.parse(localStorage.getItem("users")) || [];
+
+    function showUsers() {
+      get("list").innerHTML = "";
+      getUsers().forEach((user, i) => {
+        const row = get("list").insertRow();
+        [i + 1, user.name, user.email, user.age].forEach(value => {
+          row.insertCell().textContent = value;
+        });
+      });
+    }
+
+    get("form").onsubmit = function (event) {
+      event.preventDefault();
+
+      const name = get("name").value.trim();
+      const email = get("email").value.trim();
+      const password = get("password").value;
+      const age = Number(get("age").value);
+      const errors = [];
+      let isValid = true;
+
+      get("emailError").innerText = "";
+      get("clear").hidden = true;
+
+      // Validate Email
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (email === "") {
+        get("emailError").innerText = "Email is required";
+        isValid = false;
+      } else if (!emailPattern.test(email)) {
+        get("emailError").innerText = "Enter a valid email";
+        isValid = false;
+      }
+
+      if (name.length < 3) errors.push("Name must be at least 3 characters");
+      if (password.length < 6) errors.push("Password must be at least 6 characters");
+      if (get("confirm").value !== password || !password) errors.push("Confirm Password must match");
+      if (age < 18) errors.push("Age must be 18 or above");
+      if (!get("terms").checked) errors.push("You must agree to the terms");
+
+      get("err").innerHTML = errors.join("<br>");
+      if (!isValid || errors.length > 0) return;
+
+      const users = getUsers();
+      if (users.some(u => u.email.toLowerCase() === email.toLowerCase())) {
+        get("err").textContent = "User already registered";
+        get("clear").hidden = false;
+        return;
+      }
+
+      users.push({ name, email, age });
+      localStorage.setItem("users", JSON.stringify(users));
+      showUsers();
+      this.reset();
+      alert("Registration successful!");
+    };
+
+    get("clear").onclick = function () {
+      localStorage.removeItem("users");
+      showUsers();
+      get("err").textContent = "";
+      this.hidden = true;
+    };
+
+    showUsers();
+  </script>
+
+</body>
+</html>
